@@ -62,7 +62,7 @@ static char	*read_and_fill(int fd, char *stash)
 	if (!buf)
 		return (NULL);
 	bytes_read = 1;
-	while (!stash || !ft_strchr(stash, '\n'))
+	while (bytes_read > 0)
 	{
 		bytes_read = read(fd, buf, BUFFER_SIZE);
 		if (bytes_read <= 0)
@@ -71,7 +71,7 @@ static char	*read_and_fill(int fd, char *stash)
 		tmp = ft_strjoin(stash, buf);
 		free(stash);
 		stash = tmp;
-		if (!stash)
+		if (ft_strchr(buf, '\n'))
 			break ;
 	}
 	free(buf);
