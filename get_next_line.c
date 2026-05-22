@@ -71,7 +71,7 @@ static char	*read_and_fill(int fd, char *stash)
 		tmp = ft_strjoin(stash, buf);
 		free(stash);
 		stash = tmp;
-		if (!stash) 
+		if (!stash)
 			break ;
 	}
 	free(buf);
