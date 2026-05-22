@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line_utils.c                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: luciamar <luciamar@student.42urduliz.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/22 10:57:57 by luciamar          #+#    #+#             */
+/*   Updated: 2026/05/22 10:57:57 by luciamar         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 size_t	ft_strlen(char *s)
@@ -53,7 +65,7 @@ char	*ft_strjoin(char *s1, char *s2)
 		result[i] = s2[i - len1];
 		i++;
 	}
-	result[i] =	'\0';
+	result[i] = '\0';
 	return (result);
 }
 

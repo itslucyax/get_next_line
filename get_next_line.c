@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_next_line.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: luciamar <luciamar@student.42urduliz.co    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/05/22 10:42:33 by luciamar          #+#    #+#             */
+/*   Updated: 2026/05/22 10:42:33 by luciamar         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "get_next_line.h"
 
 /*
@@ -45,7 +57,7 @@ static char	*read_and_fill(int fd, char *stash)
 	char	*buf;
 	char	*tmp;
 	int		bytes_read;
- 
+
 	buf = malloc(BUFFER_SIZE + 1);
 	if (!buf)
 		return (NULL);
@@ -72,64 +84,15 @@ static char	*read_and_fill(int fd, char *stash)
 ** lo que se leyo de mas en la llamada anterior. */
 char	*get_next_line(int fd)
 {
-	static char	*stash; // persiste entre llamadas, empieza en NULL automaticamente
-	char		*line;
- 
-	if (fd < 0 || BUFFER_SIZE <= 0) // fd invalido o buffer mal configurado
-		return (NULL);
-	stash = read_and_fill(fd, stash); // lee hasta tener un '\n' o llegar a EOF
-	if (!stash)
-		return (NULL);
-	line = extract_line(stash);   // extrae la primera linea del stash
-	stash = update_stash(stash);  // guarda el resto para la proxima llamada
-	return (line);
-}
-/*
-**get_next_line lee del fd acumulado en stash (variable estatica)
-**Cuando encuentra \n o E0F, extrae y devuelve la linea
-*/
-char	*get_next_line(int fd)
-{
 	static char	*stash;
-	char	*buf;
-	char	*tmp;
-	int		bytes_read;
+	char		*line;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	buf = malloc(BUFFER_SIZE + 1);
-	if (!buf)
+	stash = read_and_fill(fd, stash);
+	if (!stash)
 		return (NULL);
-	bytes_read = 1;
-	while (!stash || !ft_strchr(stash, '\n'))
-	{
-		bytes_read = read(fd, buf, BUFFER_SIZE);
-		if (bytes_read <= 0)
-			break ;
-		buf[bytes_read] = '\0';
-		tmp = ft_strjoin(stash, buf);
-		free(stash);
-		stash = tmp;
-		if (!stash)
-		{
-			free(buf);
-			return (NULL);
-		}
-	}
-	free(buf);
-	if (!stash || (!ft_strchr(stash, '\n') && bytes_read <= 0 && !*stash))
-	{
-		free(stash);
-		stash = NULL;
-		return (NULL);
-	}
-	if (bytes_read <= 0 && !ft_strchr(stash, '\n'))
-	{
-		tmp = stash;
-		stash = NULL;
-		return (tmp);
-	}
-	tmp = extract_line(stash);
+	line = extract_line(stash);
 	stash = update_stash(stash);
-	return (tmp);
+	return (line);
 }
